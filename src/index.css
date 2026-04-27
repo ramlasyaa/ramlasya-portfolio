@@ -1,0 +1,135 @@
+@import url('https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 270 30% 98%;
+    --foreground: 270 50% 15%;
+
+    --card: 270 30% 96%;
+    --card-foreground: 270 50% 15%;
+
+    --popover: 270 30% 98%;
+    --popover-foreground: 270 50% 15%;
+
+    --primary: 270 60% 60%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 330 60% 90%;
+    --secondary-foreground: 270 50% 20%;
+
+    --muted: 270 20% 92%;
+    --muted-foreground: 270 15% 50%;
+
+    --accent: 300 50% 85%;
+    --accent-foreground: 270 50% 20%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 270 20% 90%;
+    --input: 270 20% 90%;
+    --ring: 270 60% 60%;
+
+    --radius: 1rem;
+
+    --lavender: 260 60% 65%;
+    --pink: 330 70% 75%;
+    --deep-purple: 270 70% 35%;
+    --rose: 340 80% 70%;
+    --glass: 270 30% 98%;
+
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    --background: 270 40% 6%;
+    --foreground: 270 20% 92%;
+
+    --card: 270 30% 10%;
+    --card-foreground: 270 20% 92%;
+
+    --popover: 270 30% 10%;
+    --popover-foreground: 270 20% 92%;
+
+    --primary: 270 60% 65%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 330 40% 20%;
+    --secondary-foreground: 330 60% 90%;
+
+    --muted: 270 20% 15%;
+    --muted-foreground: 270 15% 60%;
+
+    --accent: 300 30% 20%;
+    --accent-foreground: 300 50% 85%;
+
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 270 20% 18%;
+    --input: 270 20% 18%;
+    --ring: 270 60% 65%;
+
+    --lavender: 260 50% 55%;
+    --pink: 330 50% 55%;
+    --deep-purple: 270 50% 55%;
+    --rose: 340 60% 55%;
+    --glass: 270 30% 12%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground font-body;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Sora', sans-serif;
+  }
+}
+
+@layer components {
+  .glass-card {
+    @apply bg-glass/60 backdrop-blur-xl border border-glass-border rounded-2xl shadow-glass;
+  }
+  .glass-card-strong {
+    @apply bg-glass/80 backdrop-blur-2xl border border-glass-border rounded-2xl shadow-glass-strong;
+  }
+  .gradient-text {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-lavender via-pink to-rose;
+  }
+  .glow-button {
+    @apply relative overflow-hidden rounded-full px-8 py-3 font-heading font-semibold text-primary-foreground bg-gradient-to-r from-lavender to-pink transition-all duration-300 hover:shadow-glow hover:scale-105 active:scale-95;
+  }
+  .glow-button-outline {
+    @apply relative overflow-hidden rounded-full px-8 py-3 font-heading font-semibold border-2 border-lavender/50 text-lavender transition-all duration-300 hover:bg-lavender/10 hover:shadow-glow-soft hover:scale-105 active:scale-95;
+  }
+  .section-padding {
+    @apply py-24 px-6 md:px-12 lg:px-24;
+  }
+  .floating-shape {
+    @apply absolute rounded-full opacity-20 blur-3xl pointer-events-none;
+  }
+}
+
+@layer utilities {
+  .font-heading {
+    font-family: 'Sora', sans-serif;
+  }
+  .font-body {
+    font-family: 'Inter', sans-serif;
+  }
+}
